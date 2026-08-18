@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Orbit — a focused workspace for turning project context into clear next actions.">
+    <title>Orbit — Clarity for work that matters</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+
+        :root {
+            --bg: #f6f7fb;
+            --paper: #ffffff;
+            --ink: #0b2545;
+            --muted: #6b7280;
+            --line: #e6e8ee;
+            --lime: #cfa82f;
+            --dark: #081026;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.5
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        button {
+            font: inherit
+        }
+
+        .nav {
+            height: 76px;
+            padding: 0 5vw;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
+            background: #f5f4efdd;
+            backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 10
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font: 800 20px Manrope;
+            letter-spacing: -.06em
+        }
+
+        .mark {
+            width: 29px;
+            height: 29px;
+            border-radius: 9px;
+            background: var(--ink);
+            color: var(--lime);
+            display: grid;
+            place-items: center;
+            font-size: 14px
+        }
+
+        .links {
+            display: flex;
+            gap: 32px;
+            color: #666a63;
+            font-size: 13px
+        }
+
+        .links a:hover {
+            color: var(--ink)
+        }
+
+        .navbtn {
+            background: var(--ink);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .hero {
+            max-width: 1450px;
+            margin: auto;
+            padding: 95px 5vw 85px;
+            display: grid;
+            grid-template-columns: .82fr 1.18fr;
+            gap: 7vw;
+            align-items: center;
+            min-height: 720px
+        }
+
+        .eyebrow,
+        .kicker,
+        .micro {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: #7c8078
+        }
+
+        .eyebrow {
+            display: flex;
+            gap: 9px;
+            align-items: center
+        }
+
+        .eyebrow:before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--lime);
+            box-shadow: 0 0 0 6px #cfa82f18
+        }
+
+        .hero h1 {
+            font: 800 clamp(58px, 7vw, 98px)/.91 Manrope;
+            letter-spacing: -.075em;
+            margin: 25px 0
+        }
+
+        .hero h1 i {
+            font-family: Georgia, serif;
+            font-weight: 400
+        }
+
+        .lead {
+            max-width: 570px;
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.75
+        }
+
+        .actions {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            margin-top: 32px
+        }
+
+        .primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 24px;
+            background: var(--ink);
+            color: #fff;
+            padding: 14px 17px 14px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s
+        }
+
+        .primary:hover {
+            transform: translateY(-2px)
+        }
+
+        .primary b {
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--lime);
+            color: var(--ink)
+        }
+
+        .under {
+            font-size: 13px;
+            font-weight: 700;
+            border-bottom: 1px solid #999;
+            padding-bottom: 3px
+        }
+
+        .note {
+            display: flex;
+            gap: 9px;
+            align-items: center;
+            color: #858981;
+            font-size: 11px;
+            margin-top: 25px
+        }
+
+        .note span {
+            width: 6px;
+            height: 6px;
+            background: var(--lime);
+            border-radius: 50%
+        }
+
+        .preview {
+            position: relative
+        }
+
+        .browser {
+            background: #20231f;
+            border-radius: 27px;
+            padding: 9px;
+            box-shadow: 0 32px 80px #171a1728;
+            transform: rotate(.7deg);
+            transition: .4s
+        }
+
+        .browser:hover {
+            transform: translateY(-5px) rotate(0)
+        }
+
+        .bar {
+            height: 36px;
+            display: flex;
+            align-items: center;
+            padding: 0 11px;
+            color: #858a81;
+            font-size: 9px
+        }
+
+        .dots {
+            display: flex;
+            gap: 5px
+        }
+
+        .dots i {
+            width: 6px;
+            height: 6px;
+            background: #676c64;
+            border-radius: 50%
+        }
+
+        .url {
+            margin: auto
+        }
+
+        .app {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            background: #f9f8f3;
+            border-radius: 19px;
+            overflow: hidden;
+            min-height: 440px
+        }
+
+        .side {
+            background: #e8e8e1;
+            padding: 23px 13px
+        }
+
+        .workspace {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin: 0 8px 28px
+        }
+
+        .workspace .icon {
+            width: 27px;
+            height: 27px;
+            background: #20231f;
+            color: var(--lime);
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            font-size: 10px;
+            font-weight: 800
+        }
+
+        .workspace b,
+        .workspace small {
+            display: block
+        }
+
+        .workspace b {
+            font-size: 11px
+        }
+
+        .workspace small {
+            font-size: 8px;
+            color: #898d85
+        }
+
+        .group {
+            margin-bottom: 22px
+        }
+
+        .group label {
+            display: block;
+            margin: 0 9px 8px;
+            font-size: 8px;
+            letter-spacing: .14em;
+            color: #898d85;
+            font-weight: 700
+        }
+
+        .group a {
+            display: block;
+            padding: 8px 9px;
+            border-radius: 8px;
+            color: #70746c;
+            font-size: 10px
+        }
+
+        .group a.active {
+            background: #d4d5cd;
+            color: #171915;
+            font-weight: 700
+        }
+
+        .sidefoot {
+            margin-top: 105px;
+            color: #858980;
+            font-size: 8px;
+            padding: 8px
+        }
+
+        .main {
+            padding: 28px
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .top h2 {
+            font: 700 25px Manrope;
+            letter-spacing: -.05em;
+            margin: 5px 0
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--lime);
+            display: grid;
+            place-items: center;
+            font-size: 10px;
+            font-weight: 800
+        }
+
+        .next {
+            margin-top: 24px;
+            padding: 20px;
+            border-radius: 16px;
+            background: #191c19;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .next .micro {
+            color: #a0a49b
+        }
+
+        .next h3 {
+            font: 600 15px Manrope;
+            margin: 7px 0 4px
+        }
+
+        .next p {
+            font-size: 9px;
+            color: #979c93;
+            margin: 0
+        }
+
+        .focus {
+            width: 43px;
+            height: 43px;
+            border: 0;
+            border-radius: 50%;
+            background: var(--lime);
+            cursor: pointer
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px
+        }
+
+        .card,
+        .recent {
+            background: #fff;
+            border: 1px solid #e2e2db;
+            border-radius: 14px;
+            padding: 17px
+        }
+
+        .card h4 {
+            font-size: 12px;
+            margin: 9px 0 14px
+        }
+
+        .card p,
+        .meta {
+            font-size: 9px;
+            color: #92968d
+        }
+
+        .progress {
+            height: 5px;
+            background: #e1e2da;
+            border-radius: 99px;
+            overflow: hidden
+        }
+
+        .progress i {
+            display: block;
+            width: 66%;
+            height: 100%;
+            background: var(--lime)
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 7px
+        }
+
+        .recent {
+            margin-top: 12px
+        }
+
+        .recent div {
+            display: flex;
+            gap: 9px;
+            align-items: center;
+            font-size: 9px;
+            margin-top: 10px
+        }
+
+        .check {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #f6f3e3;
+            color: #9b7f2a;
+            display: grid;
+            place-items: center
+        }
+
+        .recent time {
+            margin-left: auto;
+            color: #aaa
+        }
+
+        .tag {
+            position: absolute;
+            right: -22px;
+            bottom: 27px;
+            background: var(--lime);
+            padding: 10px 15px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 800;
+            box-shadow: 0 12px 28px #0002
+        }
+
+        .statement {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            padding: 20px 5vw;
+            display: flex;
+            justify-content: center;
+            gap: 17px;
+            font-size: 12px
+        }
+
+        .statement span {
+            font-size: 9px;
+            letter-spacing: .13em;
+            color: #858981;
+            font-weight: 700
+        }
+
+        .statement strong {
+            font: 700 13px Manrope
+        }
+
+        .section {
+            max-width: 1450px;
+            margin: auto;
+            padding: 125px 5vw
+        }
+
+        .heading {
+            display: grid;
+            grid-template-columns: 1fr .55fr;
+            gap: 70px;
+            align-items: end
+        }
+
+        .heading h2,
+        .workflow h2,
+        .principles h2,
+        .cta h2 {
+            font: 700 clamp(42px, 5vw, 68px)/1 Manrope;
+            letter-spacing: -.065em;
+            margin: 13px 0 0
+        }
+
+        .heading p {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.7
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 68px
+        }
+
+        .feature {
+            min-height: 355px;
+            padding: 34px;
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            background: var(--paper)
+        }
+
+        .wide {
+            grid-column: 1/-1;
+            background: #e9e8df;
+            min-height: 420px;
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            align-items: center;
+            gap: 50px
+        }
+
+        .feature h3 {
+            font: 600 26px/1.12 Manrope;
+            letter-spacing: -.045em;
+            max-width: 440px;
+            margin: 16px 0 10px
+        }
+
+        .feature p {
+            color: var(--muted);
+            max-width: 440px;
+            font-size: 14px
+        }
+
+        .layers {
+            height: 250px;
+            position: relative
+        }
+
+        .layer {
+            position: absolute;
+            width: 80%;
+            padding: 20px;
+            border-radius: 16px;
+            font-size: 10px;
+            font-weight: 800;
+            box-shadow: 0 18px 35px #00000010
+        }
+
+        .layer b {
+            float: right;
+            color: #888d83
+        }
+
+        .l1 {
+            top: 12px;
+            background: #d0d1c8
+        }
+
+        .l2 {
+            top: 76px;
+            left: 10%;
+            background: #f9f8f3
+        }
+
+        .l3 {
+            top: 140px;
+            left: 20%;
+            background: #191c19;
+            color: #fff
+        }
+
+        .l3 b {
+            color: var(--lime)
+        }
+
+        .capture {
+            margin-top: 52px;
+            border: 1px solid var(--line);
+            background: #fff;
+            border-radius: 14px;
+            padding: 13px;
+            display: flex;
+            gap: 11px;
+            align-items: center
+        }
+
+        .plus {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #191c19;
+            color: var(--lime);
+            display: grid;
+            place-items: center;
+            font-weight: 800
+        }
+
+        .capture b,
+        .capture small {
+            display: block
+        }
+
+        .capture b {
+            font-size: 11px
+        }
+
+        .capture small {
+            font-size: 9px;
+            color: #94978f
+        }
+
+        .metric {
+            margin-top: 52px
+        }
+
+        .metric>div {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px
+        }
+
+        .line {
+            height: 6px;
+            background: #e1e2da;
+            border-radius: 99px;
+            margin-top: 12px;
+            overflow: hidden
+        }
+
+        .line i {
+            display: block;
+            width: 66%;
+            height: 100%;
+            background: var(--lime)
+        }
+
+        .workflow {
+            background: var(--dark);
+            color: #fff;
+            padding: 120px 5vw
+        }
+
+        .workflow .inner {
+            max-width: 1450px;
+            margin: auto
+        }
+
+        .workflow .heading p {
+            color: #a3a79f
+        }
+
+        .workflow .kicker {
+            color: #999e95
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin-top: 70px
+        }
+
+        .step {
+            padding: 0 38px;
+            border-left: 1px solid #41453e
+        }
+
+        .step:first-child {
+            border-left: 0;
+            padding-left: 0
+        }
+
+        .step>span {
+            font-size: 11px;
+            color: #a9c52f;
+            font-weight: 800
+        }
+
+        .step h3 {
+            font: 600 29px Manrope;
+            letter-spacing: -.04em;
+            margin: 26px 0 8px
+        }
+
+        .step p {
+            max-width: 280px;
+            color: #a1a69d;
+            font-size: 14px
+        }
+
+        .principles {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 100px;
+            align-items: end
+        }
+
+        .principles p {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.75;
+            max-width: 560px
+        }
+
+        .plist div {
+            padding: 20px 0;
+            border-top: 1px solid var(--line);
+            display: grid;
+            grid-template-columns: 42px 1fr
+        }
+
+        .plist div:last-child {
+            border-bottom: 1px solid var(--line)
+        }
+
+        .plist span {
+            font-size: 10px;
+            color: #969990
+        }
+
+        .plist b {
+            font-size: 14px
+        }
+
+        .plist p {
+            grid-column: 2;
+            margin: 5px 0 0;
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .cta {
+            margin: 0 5vw 48px;
+            padding: 65px 7%;
+            border-radius: 30px;
+            background: var(--lime);
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 30px
+        }
+
+        .cta p {
+            color: #596516;
+            margin: 8px 0 0
+        }
+
+        .darkbtn {
+            background: var(--ink);
+            color: #fff;
+            border-radius: 999px;
+            padding: 14px 18px;
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        .darkbtn b {
+            margin-left: 20px;
+            color: var(--lime)
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 28px 5vw;
+            display: flex;
+            justify-content: space-between;
+            color: #858981;
+            font-size: 11px
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translate(-50%, 20px);
+            opacity: 0;
+            background: #191c19;
+            color: #fff;
+            padding: 11px 17px;
+            border-radius: 999px;
+            font-size: 11px;
+            transition: .25s;
+            z-index: 20
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0)
+        }
+
+        @media(max-width:950px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 70px
+            }
+
+            .heading,
+            .principles {
+                grid-template-columns: 1fr;
+                gap: 25px
+            }
+
+            .wide {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:650px) {
+            .nav {
+                padding: 0 20px
+            }
+
+            .links {
+                display: none
+            }
+
+            .navbtn {
+                padding: 9px 13px
+            }
+
+            .hero {
+                padding: 55px 20px 70px
+            }
+
+            .hero h1 {
+                font-size: 57px
+            }
+
+            .hero .lead {
+                font-size: 15px
+            }
+
+            .actions {
+                flex-wrap: wrap
+            }
+
+            .browser {
+                transform: none
+            }
+
+            .app {
+                grid-template-columns: 1fr
+            }
+
+            .side {
+                display: none
+            }
+
+            .main {
+                padding: 17px
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .tag {
+                right: -5px;
+                bottom: -20px
+            }
+
+            .statement {
+                padding: 18px 20px;
+                flex-direction: column;
+                text-align: center;
+                gap: 4px
+            }
+
+            .section {
+                padding: 90px 20px
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                margin-top: 45px
+            }
+
+            .wide {
+                grid-column: auto
+            }
+
+            .feature {
+                padding: 26px
+            }
+
+            .workflow {
+                padding: 90px 20px
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+                margin-top: 45px
+            }
+
+            .step,
+            .step:first-child {
+                border-left: 0;
+                border-top: 1px solid #41453e;
+                padding: 27px 0
+            }
+
+            .step:first-child {
+                border-top: 0
+            }
+
+            .cta {
+                margin: 0 20px 35px;
+                padding: 50px 28px;
+                display: block
+            }
+
+            .cta .darkbtn {
+                display: inline-block;
+                margin-top: 30px
+            }
+
+            footer {
+                padding: 24px 20px;
+                display: block
+            }
+
+            footer .brand {
+                margin-bottom: 12px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="nav"><a class="brand" href="#"><span class="mark">O</span>orbit</a>
+        <nav class="links"><a href="#platform">Platform</a><a href="#workflow">Workflow</a><a
+                href="#principles">Principles</a></nav><a class="navbtn" href="#demo">Explore product ↗</a>
+    </header>
+    <main>
+        <section class="hero">
+            <div>
+                <div class="eyebrow">A focused workspace for modern teams</div>
+                <h1>Clarity for work that <i>matters.</i></h1>
+                <p class="lead">Orbit brings projects, decisions and next actions into one considered workspace —
+                    helping people spend less time finding context and more time moving work forward.</p>
+                <div class="actions"><a class="primary" href="#demo">View the workspace <b>→</b></a><a class="under"
+                        href="#workflow">See how it works</a></div>
+                <div class="note"><span></span>Designed for focused work, not notification overload.</div>
+            </div>
+            <div class="preview" id="demo">
+                <div class="browser">
+                    <div class="bar">
+                        <div class="dots"><i></i><i></i><i></i></div>
+                        <div class="url">app.orbit.local / workspace</div><small>PRIVATE</small>
+                    </div>
+                    <div class="app">
+                        <aside class="side">
+                            <div class="workspace"><span class="icon">N</span>
+                                <div><b>Northstar</b><small>Workspace</small></div>
+                            </div>
+                            <div class="group"><label>WORKSPACE</label><a class="active">◷ &nbsp;Today</a><a>◫
+                                    &nbsp;Projects</a><a>□ &nbsp;Notes</a></div>
+                            <div class="group"><label>COLLECTIONS</label><a>◌ &nbsp;Product</a><a>◌ &nbsp;Portfolio</a>
+                            </div>
+                            <div class="sidefoot">Focus mode &nbsp; ⌘ F</div>
+                        </aside>
+                        <section class="main">
+                            <div class="top">
+                                <div>
+                                    <div class="micro">Tuesday · August 18</div>
+                                    <h2>Good afternoon.</h2>
+                                </div>
+                                <div class="avatar">M</div>
+                            </div>
+                            <div class="next">
+                                <div>
+                                    <div class="micro">Next action</div>
+                                    <h3>Polish the portfolio case study</h3>
+                                    <p>Design · 12 min</p>
+                                </div><button class="focus">▶</button>
+                            </div>
+                            <div class="grid">
+                                <div class="card">
+                                    <div class="micro">Project</div>
+                                    <h4>Portfolio refresh</h4>
+                                    <div class="progress"><i></i></div>
+                                    <div class="meta"><span>6 of 9 steps</span><b>66%</b></div>
+                                </div>
+                                <div class="card">
+                                    <div class="micro">Captured note</div>
+                                    <h4>“Add a short project story.”</h4>
+                                    <p>Saved to Portfolio</p>
+                                </div>
+                            </div>
+                            <div class="recent">
+                                <div class="micro">Recently completed</div>
+                                <div><span class="check">✓</span><b>Choose project screenshots</b><time>10:42</time>
+                                </div>
+                                <div><span class="check">✓</span><b>Write problem statement</b><time>09:18</time></div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+                <div class="tag">01 &nbsp; One clear next action</div>
+            </div>
+        </section>
+        <div class="statement"><span>ORBIT IS BUILT AROUND ONE PRINCIPLE</span><strong>Make important work easier to
+                notice.</strong></div>
+        <section class="section" id="platform">
+            <div class="heading">
+                <div>
+                    <div class="kicker">The platform</div>
+                    <h2>A quieter operating system for projects.</h2>
+                </div>
+                <p>Every screen is designed to reduce cognitive load while keeping enough context to make a confident
+                    decision.</p>
+            </div>
+            <div class="features">
+                <article class="feature wide">
+                    <div>
+                        <div class="kicker">01 / Focus</div>
+                        <h3>Move from the whole project to the next useful thing.</h3>
+                        <p>Orbit keeps the destination visible while presenting a short, actionable path in front of
+                            you.</p>
+                    </div>
+                    <div class="layers">
+                        <div class="layer l1">PROJECTS <b>12</b></div>
+                        <div class="layer l2">TODAY <b>04</b></div>
+                        <div class="layer l3">NEXT ACTION <b>01</b></div>
+                    </div>
+                </article>
+                <article class="feature">
+                    <div class="kicker">02 / Capture</div>
+                    <h3>Capture context before it disappears.</h3>
+                    <p>Small thoughts become useful when they land beside the work they belong to.</p>
+                    <div class="capture">
+                        <div class="plus">+</div>
+                        <div><b>Add a thought</b><small>Ask for feedback on the case study.</small></div>
+                    </div>
+                </article>
+                <article class="feature">
+                    <div class="kicker">03 / Progress</div>
+                    <h3>Progress you can explain in one sentence.</h3>
+                    <p>Forget vanity metrics. See what is complete, what remains and what deserves attention.</p>
+                    <div class="metric">
+                        <div><span>Portfolio refresh</span><b>6 / 9</b></div>
+                        <div class="line"><i></i></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="workflow" id="workflow">
+            <div class="inner">
+                <div class="heading">
+                    <div>
+                        <div class="kicker">The workflow</div>
+                        <h2>From scattered thought to meaningful progress.</h2>
+                    </div>
+                    <p>Three simple movements keep the interface useful without turning productivity into another
+                        project.</p>
+                </div>
+                <div class="steps">
+                    <article class="step"><span>01</span>
+                        <h3>Capture</h3>
+                        <p>Put the idea, note or decision somewhere it can be found again.</p>
+                    </article>
+                    <article class="step"><span>02</span>
+                        <h3>Shape</h3>
+                        <p>Connect it to a project and turn it into a concrete next action.</p>
+                    </article>
+                    <article class="step"><span>03</span>
+                        <h3>Move</h3>
+                        <p>Work from a short list that reflects what matters now.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="section principles" id="principles">
+            <div>
+                <div class="kicker">Design principles</div>
+                <h2>Useful restraint is a feature.</h2>
+                <p>Orbit intentionally avoids fake social proof, noisy dashboards and decorative motion. The interface
+                    gives priority to hierarchy, whitespace and a single obvious action.</p>
+            </div>
+            <div class="plist">
+                <div><span>01</span><b>Context over clutter</b>
+                    <p>Show enough to decide, never enough to distract.</p>
+                </div>
+                <div><span>02</span><b>Progress over performance theatre</b>
+                    <p>Use honest project signals instead of vanity numbers.</p>
+                </div>
+                <div><span>03</span><b>Motion with purpose</b>
+                    <p>Interaction should confirm an action, not compete for attention.</p>
+                </div>
+            </div>
+        </section>
+        <section class="cta">
+            <div>
+                <div class="kicker">A better starting point</div>
+                <h2>Make the next step obvious.</h2>
+                <p>Give important work a clear place to begin.</p>
+            </div><a class="darkbtn" href="#demo">Explore Orbit <b>→</b></a>
+        </section>
+    </main>
+    <footer><a class="brand" href="#"><span class="mark">O</span>orbit</a><span>Concept product · Acdyon Technologies
+            frontend challenge</span></footer>
+    <div class="toast" id="toast">Focus session started</div>
+    <script>const b = document.querySelector('.focus'), t = document.querySelector('#toast'); b?.addEventListener('click', () => { b.textContent = '✓'; t.classList.add('show'); setTimeout(() => { b.textContent = '▶'; t.classList.remove('show') }, 1800) });</script>
+</body>
+
+</html>
